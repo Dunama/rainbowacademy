@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Eye, Heart, Award } from "lucide-react";
+import campusImage from "@/assets/school-campus.jpg";
 
 const About = () => {
   return (
@@ -63,27 +64,35 @@ const About = () => {
       {/* History Section */}
       <section className="py-16 bg-secondary">
         <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our History</h2>
-            <div className="prose prose-lg max-w-none">
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Rainbow Secondary School was established in 2009 with a vision to provide 
-                world-class education to Nigerian students. Founded by a group of dedicated 
-                educators and community leaders, the school started with just 50 students 
-                and has grown to become one of the most respected educational institutions 
-                in the region.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Over the years, we have maintained our commitment to excellence, continuously 
-                improving our facilities, curriculum, and teaching methods to meet international 
-                standards while staying rooted in Nigerian values and culture.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Today, Rainbow Secondary School serves over 1,000 students with a team of 
-                50+ qualified teachers, state-of-the-art facilities, and a proven track record 
-                of academic success. Our alumni have gone on to excel in various fields, from 
-                medicine and engineering to arts and entrepreneurship.
-              </p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Our History</h2>
+          <div className="grid md:grid-cols-2 gap-8 items-center max-w-6xl mx-auto">
+            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl order-2 md:order-1">
+              <img 
+                src={campusImage} 
+                alt="Rainbow Secondary School Building" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="order-1 md:order-2">
+              <div className="prose prose-lg max-w-none">
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Rainbow Secondary School was established in 2009 with a vision to provide 
+                  world-class education to Nigerian students. Founded by a group of dedicated 
+                  educators and community leaders, the school started with just 50 students 
+                  and has grown to become one of the most respected educational institutions 
+                  in the region.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Over the years, we have maintained our commitment to excellence, continuously 
+                  improving our facilities, curriculum, and teaching methods to meet international 
+                  standards while staying rooted in Nigerian values and culture.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Today, Rainbow Secondary School serves over 1,000 students with a team of 
+                  50+ qualified teachers, state-of-the-art facilities, and a proven track record 
+                  of academic success.
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, Music, Palette, Users, Heart, Lightbulb } from "lucide-react";
+import sportsImage from "@/assets/sports-field.jpg";
+import musicDramaImage from "@/assets/music-drama.jpg";
 
 const StudentLife = () => {
   return (
@@ -22,6 +24,21 @@ const StudentLife = () => {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Join any of our vibrant clubs to explore your interests and develop new skills
             </p>
+          </div>
+
+          {/* Music & Drama Image */}
+          <div className="relative h-[350px] rounded-lg overflow-hidden shadow-xl mb-12 max-w-4xl mx-auto">
+            <img 
+              src={musicDramaImage} 
+              alt="Students in music and drama club with traditional instruments" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end">
+              <div className="p-8">
+                <h3 className="text-white text-2xl font-bold mb-2">Creative Arts & Culture</h3>
+                <p className="text-white/90">Expressing talents through music, drama, and arts</p>
+              </div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -126,6 +143,21 @@ const StudentLife = () => {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               World-class facilities to keep you active and healthy
             </p>
+          </div>
+
+          {/* Sports Image */}
+          <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl mb-12">
+            <img 
+              src={sportsImage} 
+              alt="Students playing football on school field" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end">
+              <div className="p-8">
+                <h3 className="text-white text-3xl font-bold mb-2">Excellence in Sports</h3>
+                <p className="text-white/90 text-lg">Developing champions on and off the field</p>
+              </div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">

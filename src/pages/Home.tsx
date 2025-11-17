@@ -2,18 +2,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { BookOpen, Users, Award, Lightbulb } from "lucide-react";
+import campusImage from "@/assets/school-campus.jpg";
+import classroomImage from "@/assets/students-classroom.jpg";
 
 const Home = () => {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary via-navy-light to-primary py-24 text-white">
-        <div className="container">
-          <div className="max-w-3xl">
+      <section className="relative min-h-[600px] flex items-center">
+        <div className="absolute inset-0">
+          <img 
+            src={campusImage} 
+            alt="Rainbow Secondary School Campus" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
+        </div>
+        <div className="container relative z-10 py-24">
+          <div className="max-w-3xl text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
               Where Every Student Shines Bright
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-white/90">
+            <p className="text-xl md:text-2xl mb-8 text-white/95">
               Preparing Tomorrow's Leaders Today Through Excellence, Innovation, and Community
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -110,6 +120,32 @@ const Home = () => {
                 </p>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Image Showcase Section */}
+      <section className="py-16">
+        <div className="container">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Experience Excellence in Learning</h2>
+              <p className="text-lg text-muted-foreground mb-6">
+                Our students thrive in an environment that combines traditional values with 
+                modern teaching methods. Join a community where every student is empowered 
+                to reach their full potential.
+              </p>
+              <Button asChild className="bg-accent hover:bg-accent/90">
+                <Link to="/about">Discover Our Story</Link>
+              </Button>
+            </div>
+            <div className="relative h-[400px] rounded-lg overflow-hidden shadow-xl">
+              <img 
+                src={classroomImage} 
+                alt="Students learning in modern classroom" 
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
