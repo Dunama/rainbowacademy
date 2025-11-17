@@ -47,8 +47,16 @@ const Admissions = () => {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-navy-light py-16 text-white">
-        <div className="container">
+      <section className="relative min-h-[420px] flex items-center text-white">
+        <div className="absolute inset-0">
+          <img
+            src="https://i.pinimg.com/736x/7f/d4/77/7fd477baf84fb74a2c7bb284c8fec288.jpg"
+            alt="Students celebrating admission success"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/55" />
+        </div>
+        <div className="container relative z-10 py-16">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Admissions</h1>
           <p className="text-xl text-white/90 max-w-3xl">
             Join the Rainbow Secondary School family - Applications are now open!

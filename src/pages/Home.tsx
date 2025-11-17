@@ -16,7 +16,7 @@ const Home = () => {
             alt="Rainbow Secondary School Campus" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
+          <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]" />
         </div>
         <div className="container relative z-10 py-24">
           <div className="max-w-3xl text-white">
@@ -27,12 +27,12 @@ const Home = () => {
               Preparing Tomorrow's Leaders Today Through Excellence, Innovation, and Community
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white">
+              {/* <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 <Link to="/admissions">Apply Now</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary">
                 <Link to="/about">Learn More</Link>
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>
@@ -150,18 +150,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-accent to-sky text-white">
-        <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Join Our Community?</h2>
-          <p className="text-xl mb-8 text-white/90">
-            Start your journey to excellence today
-          </p>
-          <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-accent">
-            <Link to="/admissions">View Admission Requirements</Link>
-          </Button>
-        </div>
-      </section>
     </div>
   );
 };

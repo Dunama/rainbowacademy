@@ -1,14 +1,69 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Trophy, Music, Palette, Users, Heart, Lightbulb } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import sportsImage from "@/assets/sports-field.jpg";
 import musicDramaImage from "@/assets/music-drama.jpg";
+import scienceLabImage from "@/assets/science-lab.jpg";
+import libraryImage from "@/assets/library.jpg";
+import studentsClassroomImage from "@/assets/students-classroom.jpg";
+import schoolCampusImage from "@/assets/school-campus.jpg";
 
 const StudentLife = () => {
+  const clubHighlights = [
+    {
+      title: "Creative Arts & Culture",
+      description: "Expressing talents through music, drama, and arts",
+      image: musicDramaImage,
+      alt: "Students in music and drama club with traditional instruments",
+    },
+    {
+      title: "Science Club",
+      description:
+        "Explore scientific concepts through experiments, competitions, and projects. Participate in national science fairs and innovation challenges.",
+      image: scienceLabImage,
+      alt: "Students conducting experiments in the science club",
+    },
+    {
+      title: "Debate Society",
+      description:
+        "Develop critical thinking and public speaking skills through regular debates and oratory competitions.",
+      image: studentsClassroomImage,
+      alt: "Students practicing debate skills in a classroom setting",
+    },
+    {
+      title: "Arts & Crafts",
+      description:
+        "Discover your artistic talents through painting, drawing, sculpture, and various crafts activities.",
+      image: libraryImage,
+      alt: "Students working on creative arts and crafts projects",
+    },
+    {
+      title: "Sports Teams",
+      description:
+        "Join football, basketball, athletics, or table tennis teams and compete in inter-school tournaments.",
+      image: sportsImage,
+      alt: "Students training on the school sports field",
+    },
+    {
+      title: "Community Service",
+      description:
+        "Give back to society through various community outreach programs and charity initiatives.",
+      image: schoolCampusImage,
+      alt: "Students participating in community service activities on campus",
+    },
+  ];
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-navy-light py-16 text-white">
-        <div className="container">
+      <section className="relative min-h-[420px] flex items-center text-white">
+        <div className="absolute inset-0">
+          <img
+            src="https://i.pinimg.com/1200x/f3/4b/35/f34b3538f5b55c37425452f5a01f7602.jpg"
+            alt="Students enjoying extracurricular activities on campus"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]" />
+        </div>
+        <div className="container relative z-10 py-16">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Student Life</h1>
           <p className="text-xl text-white/90 max-w-3xl">
             Beyond academics - developing well-rounded individuals through diverse activities
@@ -26,111 +81,25 @@ const StudentLife = () => {
             </p>
           </div>
 
-          {/* Music & Drama Image */}
-          <div className="relative h-[350px] rounded-lg overflow-hidden shadow-xl mb-12 max-w-4xl mx-auto">
-            <img 
-              src={musicDramaImage} 
-              alt="Students in music and drama club with traditional instruments" 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end">
-              <div className="p-8">
-                <h3 className="text-white text-2xl font-bold mb-2">Creative Arts & Culture</h3>
-                <p className="text-white/90">Expressing talents through music, drama, and arts</p>
+          <div className="space-y-12">
+            {clubHighlights.map((club) => (
+              <div
+                key={club.title}
+                className="relative h-[350px] rounded-lg overflow-hidden shadow-xl max-w-4xl mx-auto"
+              >
+                <img
+                  src={club.image}
+                  alt={club.alt}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end">
+                  <div className="p-8">
+                    <h3 className="text-white text-2xl font-bold mb-2">{club.title}</h3>
+                    <p className="text-white/90">{club.description}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center mb-2">
-                  <Lightbulb className="h-6 w-6 text-accent" />
-                </div>
-                <CardTitle>Science Club</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Explore scientific concepts through experiments, competitions, and projects.
-                  Participate in national science fairs and innovation challenges.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-sky/10 flex items-center justify-center mb-2">
-                  <Users className="h-6 w-6 text-sky" />
-                </div>
-                <CardTitle>Debate Society</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Develop critical thinking and public speaking skills through regular debates
-                  and oratory competitions.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-success/10 flex items-center justify-center mb-2">
-                  <Music className="h-6 w-6 text-success" />
-                </div>
-                <CardTitle>Music & Drama</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Express your creativity through musical performances, theatrical productions,
-                  and cultural presentations.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center mb-2">
-                  <Palette className="h-6 w-6 text-accent" />
-                </div>
-                <CardTitle>Arts & Crafts</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Discover your artistic talents through painting, drawing, sculpture,
-                  and various crafts activities.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-sky/10 flex items-center justify-center mb-2">
-                  <Trophy className="h-6 w-6 text-sky" />
-                </div>
-                <CardTitle>Sports Teams</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Join football, basketball, athletics, or table tennis teams and compete
-                  in inter-school tournaments.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="h-12 w-12 rounded-full bg-success/10 flex items-center justify-center mb-2">
-                  <Heart className="h-6 w-6 text-success" />
-                </div>
-                <CardTitle>Community Service</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Give back to society through various community outreach programs
-                  and charity initiatives.
-                </p>
-              </CardContent>
-            </Card>
+            ))}
           </div>
         </div>
       </section>

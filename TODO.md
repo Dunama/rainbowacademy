@@ -1,0 +1,1 @@
+- [x] Update Science Club card in `src/pages/StudentLife.tsx` to include the science lab image using the existing overlay style while keeping the music & drama hero unchanged.

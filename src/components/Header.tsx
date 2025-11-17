@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { GraduationCap, Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -38,9 +37,6 @@ export const Header = () => {
               {link.label}
             </Link>
           ))}
-          <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
-            Schedule Visit
-          </Button>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -66,9 +62,6 @@ export const Header = () => {
                 {link.label}
               </Link>
             ))}
-            <Button variant="default" className="bg-accent hover:bg-accent/90 text-white w-full">
-              Schedule Visit
-            </Button>
           </nav>
         </div>
       )}
