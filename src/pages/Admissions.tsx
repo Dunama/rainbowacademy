@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download, FileText, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
+import classroomImage from "@/assets/students-classroom.jpg";
 
 // Mock admission data - in production, this would come from a database
 const admissionLists = {
@@ -63,6 +64,23 @@ const Admissions = () => {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Everything you need to know about applying to Rainbow Secondary
             </p>
+          </div>
+
+          {/* Image Section */}
+          <div className="relative h-[300px] rounded-lg overflow-hidden shadow-xl mb-12 max-w-4xl mx-auto">
+            <img 
+              src={classroomImage} 
+              alt="Students in classroom" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/50 flex items-center">
+              <div className="container">
+                <div className="max-w-2xl text-white">
+                  <h3 className="text-3xl font-bold mb-3">Join Our Learning Community</h3>
+                  <p className="text-lg text-white/95">Take the first step towards academic excellence</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">

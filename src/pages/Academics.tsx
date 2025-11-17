@@ -1,6 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, FlaskConical, Calculator, Globe, Palette, Music } from "lucide-react";
+import scienceLabImage from "@/assets/science-lab.jpg";
+import libraryImage from "@/assets/library.jpg";
 
 const Academics = () => {
   return (
@@ -152,6 +154,33 @@ const Academics = () => {
       <section className="py-16 bg-secondary">
         <div className="container">
           <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Learning Facilities</h2>
+          
+          {/* Image Grid */}
+          <div className="grid md:grid-cols-2 gap-8 mb-12 max-w-5xl mx-auto">
+            <div className="relative h-[300px] rounded-lg overflow-hidden shadow-xl">
+              <img 
+                src={scienceLabImage} 
+                alt="Modern science laboratory" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                <h3 className="text-white text-xl font-bold">Science Laboratories</h3>
+                <p className="text-white/90 text-sm">State-of-the-art equipment for hands-on learning</p>
+              </div>
+            </div>
+            <div className="relative h-[300px] rounded-lg overflow-hidden shadow-xl">
+              <img 
+                src={libraryImage} 
+                alt="School library" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                <h3 className="text-white text-xl font-bold">Modern Library</h3>
+                <p className="text-white/90 text-sm">Extensive collection of books and digital resources</p>
+              </div>
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: FlaskConical, title: "Science Laboratories", desc: "Fully equipped physics, chemistry, and biology labs" },
